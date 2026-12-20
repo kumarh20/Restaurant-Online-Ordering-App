@@ -1,0 +1,115 @@
+.confirm-page {
+  display: flex;
+  justify-content: center;
+}
+
+.confirm-card {
+  width: 100%;
+  padding: 24px 20px;
+}
+
+.confirm-header {
+  text-align: center;
+  padding-bottom: 8px;
+}
+
+.confirm-logo {
+  height: 58px;
+  width: auto;
+  margin: 0 auto 14px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.confirm-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: var(--card-mint);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-icon i {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.confirm-title {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.confirm-id {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.confirm-heading {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.confirm-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.94rem;
+}
+
+.confirm-row:last-child {
+  margin-bottom: 0;
+}
+
+.address-row .confirm-val {
+  text-align: right;
+  max-width: 65%;
+}
+
+.final-row {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #eceef4;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.confirm-label {
+  color: var(--text-muted);
+}
+
+.confirm-val {
+  color: var(--text-dark);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+:host ::ng-deep .p-button.home-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .confirm-card {
+    max-width: 640px;
+    padding: 32px;
+  }
+
+  .confirm-title {
+    font-size: 1.9rem;
+  }
+}

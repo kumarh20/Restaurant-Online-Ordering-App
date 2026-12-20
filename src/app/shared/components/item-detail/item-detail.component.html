@@ -1,0 +1,55 @@
+<p-dialog
+  [visible]="visible"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [position]="dialogPosition"
+  styleClass="item-detail-dialog"
+  [header]="item ? item.name : ''"
+  (visibleChange)="hideDialog()"
+>
+  <div class="detail-body" *ngIf="item">
+    <div class="detail-img-wrap">
+      <p-image
+        [src]="item.image"
+        [alt]="item.name"
+        [preview]="false"
+        imageClass="detail-img"
+      ></p-image>
+    </div>
+
+    <div class="detail-top">
+      <h2 class="detail-name">{{ item.name }}</h2>
+      <p-tag
+        styleClass="detail-price-tag"
+        [value]="(item.price | currency: currencyCode : 'symbol' : '1.0-2') || ''"
+      ></p-tag>
+    </div>
+
+    <p class="detail-desc">{{ item.description }}</p>
+
+    <p-divider></p-divider>
+
+    <div class="detail-controls">
+      <span class="detail-label">Quantity</span>
+      <app-quantity-stepper
+        [value]="quantity"
+        [min]="1"
+        [max]="maxQuantity"
+        (valueChange)="qtyChanged($event)"
+      ></app-quantity-stepper>
+    </div>
+
+    <button
+      pButton
+      type="button"
+      class="app-btn-primary detail-btn"
+      [label]="
+        'Add to Cart - ' +
+        ((lineTotal | currency: currencyCode : 'symbol' : '1.0-2') || '')
+      "
+      (click)="addClicked()"
+    ></button>
+  </div>
+</p-dialog>

@@ -1,0 +1,75 @@
+<section class="home-page" *ngIf="restaurant$ | async as restaurant">
+  <h1 class="brand-row">
+    <img
+      class="brand-logo"
+      src="assets/images/logo.png"
+      [alt]="restaurant.name"
+    />
+    <span class="brand-title">{{ restaurant.name }}</span>
+  </h1>
+
+  <div class="promo-card">
+    <img
+      *ngIf="restaurant.bannerImage"
+      class="promo-bg"
+      [src]="restaurant.bannerImage"
+      [alt]="restaurant.name"
+    />
+
+    <div class="promo-content">
+      <h2 class="promo-title">Freshly Cooked, Ready Fast</h2>
+      <p class="promo-text">{{ restaurant.tagline }}</p>
+      <p class="promo-hours">
+        <i class="pi pi-clock"></i>
+        <span>{{ restaurant.openingHours }}</span>
+      </p>
+      <button
+        pButton
+        type="button"
+        class="app-btn-primary promo-btn"
+        label="Order Now"
+        (click)="goToMenu()"
+      ></button>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="section-header">
+      <h2 class="section-header__title">Categories</h2>
+    </div>
+    <div class="chip-row" *ngIf="categories$ | async as categories">
+      <button
+        *ngFor="let category of categories; trackBy: trackByCategory"
+        type="button"
+        class="category-chip"
+        (click)="selectCategory(category.id)"
+      >
+        {{ category.name }}
+      </button>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="section-header">
+      <h2 class="section-header__title">Our Menu</h2>
+      <a class="section-header__link" routerLink="/menu">See all</a>
+    </div>
+    <div class="food-grid" *ngIf="featuredItems$ | async as items">
+      <app-food-card
+        *ngFor="let item of items; let i = index; trackBy: trackByItem"
+        [item]="item"
+        [colorIndex]="i"
+        [lazy]="false"
+        (emitCardClick)="openItem($event)"
+        (emitAddClick)="addItem($event)"
+      ></app-food-card>
+    </div>
+  </div>
+
+  <app-item-detail
+    [visible]="detailVisible"
+    [item]="selectedItem"
+    (visibleChange)="detailVisible = $event"
+    (itemAdded)="addFromDialog($event)"
+  ></app-item-detail>
+</section>

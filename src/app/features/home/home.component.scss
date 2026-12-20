@@ -1,0 +1,157 @@
+.brand-row {
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  height: 60px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--text-dark);
+}
+
+.promo-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 240px;
+  padding: 26px 22px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-card);
+  background-color: var(--dark-button);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.promo-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 34, 0.72) 0%,
+    rgba(20, 20, 34, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+.promo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.promo-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 520px;
+}
+
+.promo-title {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--white);
+}
+
+.promo-text {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 44ch;
+}
+
+.promo-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--card-yellow);
+}
+
+.home-section {
+  margin-bottom: 28px;
+}
+
+:host ::ng-deep .p-button.promo-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 576px) {
+  :host ::ng-deep .p-button.promo-btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .brand-row {
+    margin-bottom: 22px;
+    gap: 16px;
+  }
+
+  .brand-logo {
+    height: 76px;
+  }
+
+  .brand-title {
+    font-size: 3.1rem;
+  }
+
+  .promo-card {
+    min-height: 290px;
+    padding: 40px 44px;
+  }
+
+  .promo-card::after {
+    background: linear-gradient(
+      90deg,
+      rgba(20, 20, 34, 0.84) 0%,
+      rgba(20, 20, 34, 0.56) 52%,
+      rgba(20, 20, 34, 0.16) 100%
+    );
+  }
+
+  .promo-title {
+    font-size: 2rem;
+  }
+
+  .promo-text {
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brand-logo {
+    height: 86px;
+  }
+
+  .brand-title {
+    font-size: 3.5rem;
+  }
+}

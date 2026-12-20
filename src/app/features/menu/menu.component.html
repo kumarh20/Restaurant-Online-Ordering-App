@@ -1,0 +1,73 @@
+<section class="menu-page">
+  <h1 class="page-title">Menu</h1>
+
+  <div class="search-box">
+    <i class="pi pi-search search-icon"></i>
+    <input
+      pInputText
+      type="text"
+      class="search-input"
+      placeholder="Search dishes..."
+      maxlength="50"
+      [value]="searchText"
+      (input)="searchChanged($event)"
+      aria-label="Search menu items"
+    />
+    <button
+      *ngIf="searchText"
+      pButton
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-text search-clear-btn"
+      aria-label="Clear search"
+      (click)="clearSearch()"
+    ></button>
+  </div>
+
+  <div class="chip-row menu-chips" *ngIf="categories$ | async as categories">
+    <button
+      type="button"
+      class="category-chip"
+      [class.category-chip--active]="selectedCategory === 'all'"
+      (click)="selectCategory('all')"
+    >
+      All
+    </button>
+    <button
+      *ngFor="let category of categories; trackBy: trackByCategory"
+      type="button"
+      class="category-chip"
+      [class.category-chip--active]="selectedCategory === category.id"
+      (click)="selectCategory(category.id)"
+    >
+      {{ category.name }}
+    </button>
+  </div>
+
+  <ng-container *ngIf="filteredItems$ | async as items">
+    <div class="food-grid" *ngIf="items.length > 0; else emptyMenu">
+      <app-food-card
+        *ngFor="let item of items; let i = index; trackBy: trackByItem"
+        [item]="item"
+        [colorIndex]="i"
+        [lazy]="true"
+        (emitCardClick)="openItem($event)"
+        (emitAddClick)="addItem($event)"
+      ></app-food-card>
+    </div>
+
+    <ng-template #emptyMenu>
+      <app-empty-state
+        icon="pi-search"
+        message="No items found"
+      ></app-empty-state>
+    </ng-template>
+  </ng-container>
+
+  <app-item-detail
+    [visible]="detailVisible"
+    [item]="selectedItem"
+    (visibleChange)="detailVisible = $event"
+    (itemAdded)="addFromDialog($event)"
+  ></app-item-detail>
+</section>

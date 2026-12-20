@@ -1,0 +1,33 @@
+<nav class="nav-bar" aria-label="Primary navigation">
+  <a
+    class="nav-item"
+    routerLink="/home"
+    routerLinkActive="active"
+    aria-label="Home"
+  >
+    <i class="pi pi-home"></i>
+  </a>
+
+  <a
+    class="nav-item"
+    routerLink="/menu"
+    routerLinkActive="active"
+    aria-label="Menu"
+  >
+    <i class="pi pi-th-large"></i>
+  </a>
+
+  <a
+    class="nav-item"
+    routerLink="/cart"
+    routerLinkActive="active"
+    aria-label="Cart"
+  >
+    <i
+      class="pi pi-shopping-cart"
+      pBadge
+      [value]="((cartCount$ | async) || 0).toString()"
+      [badgeDisabled]="((cartCount$ | async) || 0) === 0"
+    ></i>
+  </a>
+</nav>

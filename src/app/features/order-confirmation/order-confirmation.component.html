@@ -1,0 +1,108 @@
+<section class="confirm-page" *ngIf="order">
+  <div class="summary-card confirm-card">
+    <div class="confirm-header">
+      <img
+        class="confirm-logo"
+        src="assets/images/logo.png"
+        alt="UnBeaten Taste"
+      />
+      <div class="confirm-icon">
+        <i class="pi pi-check"></i>
+      </div>
+      <h1 class="confirm-title">Order Placed</h1>
+      <p class="confirm-id">Order ID: {{ order.id }}</p>
+    </div>
+
+    <p-divider></p-divider>
+
+    <div class="confirm-info">
+      <div class="confirm-row">
+        <span class="confirm-label">Order Type</span>
+        <span class="confirm-val">{{ orderTypeLabel }}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Payment Method</span>
+        <span class="confirm-val">{{ paymentLabel }}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Name</span>
+        <span class="confirm-val">{{ order.customer.name }}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Phone</span>
+        <span class="confirm-val">{{ order.customer.phone }}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Email</span>
+        <span class="confirm-val">{{ order.customer.email }}</span>
+      </div>
+      <div
+        class="confirm-row address-row"
+        *ngIf="order.orderType === 'delivery' && order.address"
+      >
+        <span class="confirm-label">Delivery Address</span>
+        <span class="confirm-val">
+          {{ order.address.line1 }}, {{ order.address.city }},
+          {{ order.address.pincode }}
+        </span>
+      </div>
+    </div>
+
+    <p-divider></p-divider>
+
+    <h2 class="confirm-heading">Items</h2>
+    <div class="confirm-items">
+      <div
+        class="confirm-row"
+        *ngFor="let entry of order.items; trackBy: trackByCartItem"
+      >
+        <span class="confirm-val">
+          {{ entry.item.name }} x {{ entry.quantity }}
+        </span>
+        <span class="confirm-val">
+          {{
+            entry.item.price * entry.quantity
+              | currency: currencyCode : 'symbol' : '1.2-2'
+          }}
+        </span>
+      </div>
+    </div>
+
+    <p-divider></p-divider>
+
+    <div class="confirm-totals">
+      <div class="confirm-row">
+        <span class="confirm-label">Subtotal</span>
+        <span class="confirm-val">
+          {{ order.subtotal | currency: currencyCode : 'symbol' : '1.2-2' }}
+        </span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">GST (18%)</span>
+        <span class="confirm-val">
+          {{ order.tax | currency: currencyCode : 'symbol' : '1.2-2' }}
+        </span>
+      </div>
+      <div class="confirm-row" *ngIf="order.orderType === 'delivery'">
+        <span class="confirm-label">Delivery Fee</span>
+        <span class="confirm-val">
+          {{ order.deliveryFee | currency: currencyCode : 'symbol' : '1.2-2' }}
+        </span>
+      </div>
+      <div class="confirm-row final-row">
+        <span>Total</span>
+        <span>
+          {{ order.total | currency: currencyCode : 'symbol' : '1.2-2' }}
+        </span>
+      </div>
+    </div>
+
+    <button
+      pButton
+      type="button"
+      class="app-btn-primary home-btn"
+      label="Back to Home"
+      (click)="goBackHome()"
+    ></button>
+  </div>
+</section>

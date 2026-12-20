@@ -1,0 +1,22 @@
+[
+  {
+    "id": "starters",
+    "name": "Starters"
+  },
+  {
+    "id": "main-course",
+    "name": "Main Course"
+  },
+  {
+    "id": "breads",
+    "name": "Breads"
+  },
+  {
+    "id": "rice-biryani",
+    "name": "Rice & Biryani"
+  },
+  {
+    "id": "desserts",
+    "name": "Desserts"
+  }
+]

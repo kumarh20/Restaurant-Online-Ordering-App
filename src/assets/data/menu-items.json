@@ -1,0 +1,162 @@
+[
+  {
+    "id": "item-1",
+    "name": "Paneer Tikka",
+    "description": "Chargrilled cottage cheese cubes marinated in spiced yogurt and herbs.",
+    "price": 240,
+    "image": "assets/images/foods/paneer-tikka.png",
+    "categoryId": "starters"
+  },
+  {
+    "id": "item-2",
+    "name": "Crispy Corn",
+    "description": "Golden fried sweet corn tossed with cracked pepper, onions and lime.",
+    "price": 180,
+    "image": "assets/images/foods/crispy-corn.png",
+    "categoryId": "starters"
+  },
+  {
+    "id": "item-3",
+    "name": "Hara Bhara Kebab",
+    "description": "Pan-seared spinach and green pea patties served with mint chutney.",
+    "price": 195,
+    "image": "assets/images/foods/hara-bhara-kebab.png",
+    "categoryId": "starters"
+  },
+  {
+    "id": "item-4",
+    "name": "Veg Spring Rolls",
+    "description": "Crisp golden rolls stuffed with seasoned cabbage, carrots and glass noodles.",
+    "price": 170,
+    "image": "assets/images/foods/veg-spring-rolls.png",
+    "categoryId": "starters"
+  },
+  {
+    "id": "item-5",
+    "name": "Paneer Butter Masala",
+    "description": "Soft paneer cubes simmered in a rich tomato, butter and cashew gravy.",
+    "price": 290,
+    "image": "assets/images/foods/paneer-butter-masala.png",
+    "categoryId": "main-course"
+  },
+  {
+    "id": "item-6",
+    "name": "Dal Makhani",
+    "description": "Slow-cooked black lentils finished with fresh cream and aromatic spices.",
+    "price": 250,
+    "image": "assets/images/foods/dal-makhani.png",
+    "categoryId": "main-course"
+  },
+  {
+    "id": "item-7",
+    "name": "Kadai Paneer",
+    "description": "Cottage cheese tossed with bell peppers, onions and freshly pounded masala.",
+    "price": 280,
+    "image": "assets/images/foods/kadai-paneer.png",
+    "categoryId": "main-course"
+  },
+  {
+    "id": "item-8",
+    "name": "Chana Masala",
+    "description": "Chickpeas cooked in a tangy onion-tomato gravy with roasted cumin.",
+    "price": 220,
+    "image": "assets/images/foods/chana-masala.png",
+    "categoryId": "main-course"
+  },
+  {
+    "id": "item-9",
+    "name": "Butter Naan",
+    "description": "Soft tandoor-baked leavened flatbread brushed generously with butter.",
+    "price": 55,
+    "image": "assets/images/foods/butter-naan.png",
+    "categoryId": "breads"
+  },
+  {
+    "id": "item-10",
+    "name": "Garlic Naan",
+    "description": "Fluffy tandoori naan topped with minced garlic and fresh coriander.",
+    "price": 70,
+    "image": "assets/images/foods/garlic-naan.png",
+    "categoryId": "breads"
+  },
+  {
+    "id": "item-11",
+    "name": "Tandoori Roti",
+    "description": "Whole wheat flatbread baked crisp inside a traditional clay tandoor.",
+    "price": 35,
+    "image": "assets/images/foods/tandoori-roti.png",
+    "categoryId": "breads"
+  },
+  {
+    "id": "item-12",
+    "name": "Laccha Paratha",
+    "description": "Flaky multi-layered whole wheat bread finished with ghee.",
+    "price": 65,
+    "image": "assets/images/foods/laccha-paratha.png",
+    "categoryId": "breads"
+  },
+  {
+    "id": "item-13",
+    "name": "Veg Dum Biryani",
+    "description": "Fragrant basmati rice layered with spiced vegetables, saffron and mint.",
+    "price": 260,
+    "image": "assets/images/foods/veg-dum-biryani.png",
+    "categoryId": "rice-biryani"
+  },
+  {
+    "id": "item-14",
+    "name": "Jeera Rice",
+    "description": "Steamed long-grain basmati rice tempered with roasted cumin seeds.",
+    "price": 160,
+    "image": "assets/images/foods/jeera-rice.png",
+    "categoryId": "rice-biryani"
+  },
+  {
+    "id": "item-15",
+    "name": "Paneer Pulao",
+    "description": "Mildly spiced rice cooked with green peas and golden fried paneer cubes.",
+    "price": 230,
+    "image": "assets/images/foods/paneer-pulao.png",
+    "categoryId": "rice-biryani"
+  },
+  {
+    "id": "item-16",
+    "name": "Hyderabadi Biryani",
+    "description": "Aromatic saffron rice cooked slowly with whole spices and fried onions.",
+    "price": 290,
+    "image": "assets/images/foods/hyderabadi-biryani.png",
+    "categoryId": "rice-biryani"
+  },
+  {
+    "id": "item-17",
+    "name": "Gulab Jamun",
+    "description": "Warm milk dumplings soaked in cardamom and rose-flavored sugar syrup.",
+    "price": 120,
+    "image": "assets/images/foods/gulab-jamun.png",
+    "categoryId": "desserts"
+  },
+  {
+    "id": "item-18",
+    "name": "Rasmalai",
+    "description": "Soft cottage cheese discs chilled in saffron milk with slivered pistachios.",
+    "price": 150,
+    "image": "assets/images/foods/rasmalai.png",
+    "categoryId": "desserts"
+  },
+  {
+    "id": "item-19",
+    "name": "Gajar Halwa",
+    "description": "Slow-simmered grated carrot pudding cooked with milk, ghee and cashews.",
+    "price": 140,
+    "image": "assets/images/foods/gajar-halwa.png",
+    "categoryId": "desserts"
+  },
+  {
+    "id": "item-20",
+    "name": "Mango Kulfi",
+    "description": "Traditional dense Indian ice cream made with fresh ripe mango pulp.",
+    "price": 110,
+    "image": "assets/images/foods/mango-kulfi.png",
+    "categoryId": "desserts"
+  }
+]

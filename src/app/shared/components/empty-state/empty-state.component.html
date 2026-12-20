@@ -1,0 +1,14 @@
+<div class="empty-box">
+  <div class="empty-icon">
+    <i class="pi" [ngClass]="icon"></i>
+  </div>
+  <p class="empty-text">{{ message }}</p>
+  <button
+    *ngIf="buttonLabel"
+    pButton
+    type="button"
+    class="app-btn-primary"
+    [label]="buttonLabel"
+    (click)="clickedBtn()"
+  ></button>
+</div>

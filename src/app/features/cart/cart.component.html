@@ -1,0 +1,115 @@
+<section class="cart-page">
+  <h1 class="page-title">Cart</h1>
+
+  <ng-container *ngIf="items$ | async as items">
+    <div class="cart-layout" *ngIf="items.length > 0; else emptyCart">
+      <div class="cart-list">
+        <article
+          *ngFor="let entry of items; let i = index; trackBy: trackByCartItem"
+          class="cart-card"
+          [ngClass]="getCardColor(i)"
+        >
+          <img
+            class="cart-img"
+            [src]="entry.item.image"
+            [alt]="entry.item.name"
+            loading="lazy"
+          />
+
+          <div class="cart-body">
+            <div class="cart-top">
+              <h2 class="cart-name">{{ entry.item.name }}</h2>
+              <button
+                pButton
+                type="button"
+                icon="pi pi-trash"
+                class="cart-remove-btn p-button-rounded p-button-text"
+                [attr.aria-label]="'Remove ' + entry.item.name"
+                (click)="removeItem(entry.item.id)"
+              ></button>
+            </div>
+
+            <div class="cart-bottom">
+              <span class="cart-price">
+                {{
+                  entry.item.price * entry.quantity
+                    | currency: currencyCode : 'symbol' : '1.0-2'
+                }}
+              </span>
+
+              <app-quantity-stepper
+                [value]="entry.quantity"
+                [min]="0"
+                [max]="maxQuantity"
+                (valueChange)="updateQty(entry.item.id, $event)"
+              ></app-quantity-stepper>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="cart-summary-wrap">
+        <div class="summary-card">
+          <h2 class="summary-title">Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Total Items</span>
+            <strong>{{ count$ | async }}</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>
+              {{ subtotal$ | async | currency: currencyCode : 'symbol' : '1.2-2' }}
+            </span>
+          </div>
+
+          <div class="summary-row">
+            <span>GST (18%)</span>
+            <span>
+              {{ tax$ | async | currency: currencyCode : 'symbol' : '1.2-2' }}
+            </span>
+          </div>
+
+          <p-divider></p-divider>
+
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span>
+              {{ total$ | async | currency: currencyCode : 'symbol' : '1.2-2' }}
+            </span>
+          </div>
+
+          <p class="fee-note">Delivery fee added at checkout</p>
+
+          <button
+            pButton
+            type="button"
+            class="app-btn-primary checkout-btn checkout-btn-desktop"
+            label="Proceed to Checkout"
+            (click)="goToCheckout()"
+          ></button>
+        </div>
+      </aside>
+
+      <div class="sticky-cta">
+        <button
+          pButton
+          type="button"
+          class="app-btn-primary checkout-btn"
+          label="Proceed to Checkout"
+          (click)="goToCheckout()"
+        ></button>
+      </div>
+    </div>
+
+    <ng-template #emptyCart>
+      <app-empty-state
+        icon="pi-shopping-cart"
+        message="Your cart is empty"
+        buttonLabel="Browse Menu"
+        (btnClicked)="browseMenu()"
+      ></app-empty-state>
+    </ng-template>
+  </ng-container>
+</section>

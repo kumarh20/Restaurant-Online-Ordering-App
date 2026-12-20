@@ -1,0 +1,231 @@
+<section class="checkout-page">
+  <h1 class="page-title">Checkout</h1>
+
+  <form
+    class="checkout-layout"
+    [formGroup]="form"
+    (ngSubmit)="placeOrder()"
+    novalidate
+  >
+    <div class="checkout-form">
+      <div class="summary-card">
+        <h2 class="section-heading">Order Type</h2>
+        <p-selectButton
+          [options]="orderTypeOptions"
+          optionLabel="label"
+          optionValue="value"
+          formControlName="orderType"
+        ></p-selectButton>
+
+        <p-divider></p-divider>
+
+        <h2 class="section-heading">Customer Details</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="fullName">Full Name</label>
+          <input
+            pInputText
+            id="fullName"
+            type="text"
+            class="w-full"
+            formControlName="fullName"
+            maxlength="50"
+            placeholder="Enter your full name"
+          />
+          <small class="p-error" *ngIf="showError('fullName')">
+            <span *ngIf="getError('fullName', 'required')">Full name is required</span>
+            <span *ngIf="getError('fullName', 'minlength')">Minimum 2 characters required</span>
+            <span *ngIf="getError('fullName', 'maxlength')">Maximum 50 characters allowed</span>
+            <span *ngIf="getError('fullName', 'pattern')">Use letters and spaces only</span>
+          </small>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="phone">Phone Number</label>
+          <input
+            pInputText
+            id="phone"
+            type="tel"
+            inputmode="numeric"
+            class="w-full"
+            formControlName="phone"
+            maxlength="10"
+            placeholder="10-digit mobile number"
+          />
+          <small class="p-error" *ngIf="showError('phone')">
+            <span *ngIf="getError('phone', 'required')">Phone number is required</span>
+            <span *ngIf="getError('phone', 'pattern')">Enter a valid 10-digit number starting with 6-9</span>
+          </small>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="email">Email Address</label>
+          <input
+            pInputText
+            id="email"
+            type="email"
+            class="w-full"
+            formControlName="email"
+            placeholder="you@example.com"
+          />
+          <small class="p-error" *ngIf="showError('email')">
+            <span *ngIf="getError('email', 'required')">Email address is required</span>
+            <span *ngIf="getError('email', 'pattern')">Enter a valid email address</span>
+          </small>
+        </div>
+
+        <ng-container *ngIf="isDelivery">
+          <p-divider></p-divider>
+
+          <h2 class="section-heading">Delivery Address</h2>
+
+          <div class="field-group">
+            <label class="field-label" for="addressLine">Address Line</label>
+            <input
+              pInputText
+              id="addressLine"
+              type="text"
+              class="w-full"
+              formControlName="addressLine"
+              maxlength="100"
+              placeholder="House no., street, landmark"
+            />
+            <small class="p-error" *ngIf="showError('addressLine')">
+              <span *ngIf="getError('addressLine', 'required')">Address is required</span>
+              <span *ngIf="getError('addressLine', 'minlength')">Minimum 5 characters required</span>
+              <span *ngIf="getError('addressLine', 'maxlength')">Maximum 100 characters allowed</span>
+            </small>
+          </div>
+
+          <div class="field-pair">
+            <div class="field-group">
+              <label class="field-label" for="city">City</label>
+              <input
+                pInputText
+                id="city"
+                type="text"
+                class="w-full"
+                formControlName="city"
+                maxlength="50"
+                placeholder="City"
+              />
+              <small class="p-error" *ngIf="showError('city')">
+                <span *ngIf="getError('city', 'required')">City is required</span>
+                <span *ngIf="getError('city', 'minlength')">Minimum 2 characters required</span>
+                <span *ngIf="getError('city', 'maxlength')">Maximum 50 characters allowed</span>
+                <span *ngIf="getError('city', 'pattern')">Use letters and spaces only</span>
+              </small>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="pincode">Pincode</label>
+              <input
+                pInputText
+                id="pincode"
+                type="text"
+                inputmode="numeric"
+                class="w-full"
+                formControlName="pincode"
+                maxlength="6"
+                placeholder="6-digit pincode"
+              />
+              <small class="p-error" *ngIf="showError('pincode')">
+                <span *ngIf="getError('pincode', 'required')">Pincode is required</span>
+                <span *ngIf="getError('pincode', 'pattern')">Enter a valid 6-digit pincode</span>
+              </small>
+            </div>
+          </div>
+        </ng-container>
+
+        <p-divider></p-divider>
+
+        <h2 class="section-heading">Payment Method</h2>
+
+        <div class="pay-options">
+          <label class="pay-card" for="paymentCard">
+            <p-radioButton
+              inputId="paymentCard"
+              name="paymentMethod"
+              value="card"
+              formControlName="paymentMethod"
+            ></p-radioButton>
+            <span>Card</span>
+          </label>
+
+          <label class="pay-card" for="paymentUpi">
+            <p-radioButton
+              inputId="paymentUpi"
+              name="paymentMethod"
+              value="upi"
+              formControlName="paymentMethod"
+            ></p-radioButton>
+            <span>UPI</span>
+          </label>
+        </div>
+        <small class="p-error" *ngIf="showError('paymentMethod')">
+          Please select a payment method
+        </small>
+      </div>
+    </div>
+
+    <aside class="review-wrap">
+      <div class="summary-card">
+        <h2 class="section-heading">Order Review</h2>
+
+        <div
+          class="review-item"
+          *ngFor="let entry of items; trackBy: trackByCartItem"
+        >
+          <span class="review-item-name">
+            {{ entry.item.name }} x {{ entry.quantity }}
+          </span>
+          <span class="review-item-price">
+            {{
+              entry.item.price * entry.quantity
+                | currency: currencyCode : 'symbol' : '1.2-2'
+            }}
+          </span>
+        </div>
+
+        <ng-container *ngIf="isDelivery && formattedAddress">
+          <p-divider></p-divider>
+          <div>
+            <span class="addr-label">Deliver to:</span>
+            <p class="addr-text">{{ formattedAddress }}</p>
+          </div>
+        </ng-container>
+
+        <p-divider></p-divider>
+
+        <div class="total-line">
+          <span>Subtotal</span>
+          <span>{{ subtotal | currency: currencyCode : 'symbol' : '1.2-2' }}</span>
+        </div>
+
+        <div class="total-line">
+          <span>GST (18%)</span>
+          <span>{{ tax | currency: currencyCode : 'symbol' : '1.2-2' }}</span>
+        </div>
+
+        <div class="total-line" *ngIf="isDelivery">
+          <span>Delivery Fee</span>
+          <span>{{ deliveryFee | currency: currencyCode : 'symbol' : '1.2-2' }}</span>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="total-line grand-total">
+          <span>Total</span>
+          <span>{{ total | currency: currencyCode : 'symbol' : '1.2-2' }}</span>
+        </div>
+
+        <button
+          pButton
+          type="submit"
+          class="app-btn-primary submit-btn"
+          label="Place Order"
+        ></button>
+      </div>
+    </aside>
+  </form>
+</section>

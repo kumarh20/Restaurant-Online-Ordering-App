@@ -1,0 +1,36 @@
+<article
+  class="food-card"
+  [ngClass]="colorClass"
+  (click)="openCard()"
+  role="button"
+  tabindex="0"
+  (keydown.enter)="openCard()"
+>
+  <button
+    pButton
+    type="button"
+    icon="pi pi-plus"
+    class="food-add-btn p-button-rounded p-button-text"
+    [attr.aria-label]="'Add ' + item.name + ' to cart'"
+    (click)="clickedAdd($event)"
+  ></button>
+
+  <div class="food-content">
+    <div class="food-text">
+      <h3 class="food-title">{{ item.name }}</h3>
+      <p class="food-desc">{{ item.description }}</p>
+    </div>
+    <span class="food-price">
+      {{ item.price | currency: currencyCode : 'symbol' : '1.0-2' }}
+    </span>
+  </div>
+
+  <div class="food-img-wrap">
+    <img
+      class="food-img"
+      [src]="item.image"
+      [alt]="item.name"
+      [attr.loading]="lazy ? 'lazy' : null"
+    />
+  </div>
+</article>

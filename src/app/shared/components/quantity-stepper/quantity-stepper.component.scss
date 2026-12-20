@@ -1,0 +1,32 @@
+.qty-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  box-shadow: 0 2px 10px rgba(20, 20, 34, 0.08);
+}
+
+.qty-val {
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+:host ::ng-deep .p-button.qty-btn {
+  width: 40px;
+  height: 40px;
+  color: var(--text-dark);
+}
+
+:host ::ng-deep .p-button.qty-btn:enabled:hover {
+  background-color: #f1f2f7;
+  color: var(--text-dark);
+}
+
+:host ::ng-deep .p-button.qty-btn:disabled {
+  opacity: 0.35;
+}

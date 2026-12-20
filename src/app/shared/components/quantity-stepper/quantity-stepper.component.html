@@ -1,0 +1,23 @@
+<div class="qty-box">
+  <button
+    pButton
+    type="button"
+    icon="pi pi-minus"
+    class="qty-btn p-button-rounded p-button-text"
+    [disabled]="value <= min"
+    aria-label="Decrease quantity"
+    (click)="decreaseQty()"
+  ></button>
+
+  <span class="qty-val">{{ value }}</span>
+
+  <button
+    pButton
+    type="button"
+    icon="pi pi-plus"
+    class="qty-btn p-button-rounded p-button-text"
+    [disabled]="value >= max"
+    aria-label="Increase quantity"
+    (click)="increaseQty()"
+  ></button>
+</div>

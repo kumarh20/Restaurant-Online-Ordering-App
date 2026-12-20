@@ -1,0 +1,6 @@
+{
+  "name": "Restaurant_Online_Ordering_App",
+  "description": "Mobile-first progressive web app for online food ordering built with Angular 15 and PrimeNG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
