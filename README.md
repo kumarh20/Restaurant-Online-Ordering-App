@@ -46,5 +46,5 @@ The build output is generated inside `dist/restaurant-app`.
 
 ## Links
 
-- Live URL: https://restaurant-ordering-app-iota-woad.vercel.app/home
+- Live URL: https://restaurant-online-beige.vercel.app
 - GitHub URL: https://github.com/kumarh20/Restaurant-Online-Ordering-App
